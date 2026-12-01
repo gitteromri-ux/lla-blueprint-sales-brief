@@ -1,5 +1,5 @@
 const groups=[
- {label:'Set 1',code:'#108777',items:[['piano','Piano FIXED',14],['fasting','Fasting 14:10',1]]},
+ {label:'Set 1',code:'#108777',items:[['piano','Piano FIXED',18],['fasting','Fasting 14:10',1]]},
  {label:'Set 2',code:'#108778',items:[['julie','Julie Gibson Clark',0],['particles','Particles',11]]}
 ];
 for(const g of groups){
@@ -10,4 +10,5 @@ for(const g of groups){
  }document.querySelector('#gallery').append(area);
 }
 const box=document.querySelector('#postbody');let list;
+document.querySelector('#copyMessage').onclick=async()=>{const el=document.querySelector('#salesMessage'),status=document.querySelector('#copyStatus');try{await navigator.clipboard.writeText(el.innerText);status.textContent=' Copied.';}catch{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);status.textContent=' Message selected for copying.';}};
 for(const [i,t] of campaignPost.split('\n').filter(Boolean).entries()){if(t.startsWith('• ')){if(!list){list=document.createElement('ul');box.append(list)}const li=document.createElement('li');li.textContent=t.slice(2);list.append(li);}else{list=null;const el=document.createElement(i<2?'h3':'p');el.textContent=t;box.append(el);}}
